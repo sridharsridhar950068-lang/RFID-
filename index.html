@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFID Authentication System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>RFID Smart Asset Authentication System</h1>
+
+<div class="card">
+
+<h2>Authentication</h2>
+
+<select id="authMethod">
+<option value="uid">Unique ID Authentication</option>
+<option value="scan">Scan Card Authentication</option>
+</select>
+
+<input
+type="text"
+id="uid"
+placeholder="Enter RFID UID">
+
+<button class="scanBtn" onclick="startScanner()">
+📷 Open Camera Scanner
+</button>
+
+<div id="reader"></div>
+
+<div class="btns">
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+<button onclick="clearLogs()">Clear Logs</button>
+</div>
+
+<p id="message"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Access Logs</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>UID</th>
+<th>User</th>
+<th>Login Time</th>
+<th>Logout Time</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="logTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
